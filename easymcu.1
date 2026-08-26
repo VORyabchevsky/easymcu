@@ -1,0 +1,67 @@
+.TH EASYMCU 1 "2026-08-22" "1.0.0" "EasyMCU Manual"
+.SH NAME
+easymcu \- утилита для прошивки микроконтроллеров
+.SH SYNOPSIS
+.B easymcu
+[\fB\-p\fR \fIпорт\fR] [\fB\-b\fR \fIскорость\fR] \fIкоманда\fR [\fIаргументы\fR]
+.SH DESCRIPTION
+.B easymcu
+предназначена для чтения, записи и получения информации о RISC микроконтроллерах семейства AVR (в частности, К1946ВМ014), работающих с загрузчиком Optiboot (или другим совместимым по протоколу STK500v1) через последовательный порт (UART). Поддерживает полноценную работу как с Flash, так и с EEPROM памятью.
+.SH OPTIONS
+.TP
+.BR \-p ", " \-\-port " " \fIпорт\fR
+Полный путь к UART порту, к которому подключена плата. Например, \fI/dev/cu.usbserial-1234\fR, \fI/dev/ttyUSB0\fR или \fICOM3\fR.
+.TP
+.BR \-b ", " \-\-baud " " \fIскорость\fR
+Скорость обмена данными (baud rate). По умолчанию \fI115200\fR.
+.TP
+.BR \-o ", " \-\-output " " \fIфайл\fR
+Имя выходного файла для команд чтения (\fBread\fR и \fBread_eeprom\fR).
+.TP
+.BR \-s ", " \-\-size " " \fIразмер\fR
+Размер памяти в байтах для команд чтения. По умолчанию \fI8192\fR для Flash и \fI512\fR для EEPROM (что соответствует характеристикам К1946ВМ014).
+.SH COMMANDS
+.TP
+.B info
+Получить информацию о подключенном устройстве.
+.TP
+.B read
+Прочитать Flash-память микроконтроллера и сохранить её в HEX файл. Требует указания флага \fB\-o\fR.
+.TP
+.B write " " \fIфайл\fR
+Записать указанный HEX файл во Flash-память микроконтроллера.
+.TP
+.B read_eeprom
+Прочитать EEPROM-память микроконтроллера и сохранить её в HEX файл. Требует указания флага \fB\-o\fR.
+.TP
+.B write_eeprom " " \fIфайл\fR
+Записать указанный HEX файл в EEPROM-память микроконтроллера.
+.SH EXAMPLES
+.TP
+Получить сигнатуру устройства:
+.B easymcu \-p /dev/ttyUSB0 info
+.TP
+Прочитать прошивку (Flash) в файл:
+.B easymcu \-p /dev/ttyUSB0 read \-o backup.hex
+.TP
+Записать прошивку (Flash):
+.B easymcu \-p /dev/ttyUSB0 write firmware.hex
+.TP
+Прочитать EEPROM в файл:
+.B easymcu \-p /dev/ttyUSB0 read_eeprom \-o eeprom_backup.hex
+.TP
+Записать данные в EEPROM:
+.B easymcu \-p /dev/ttyUSB0 write_eeprom eeprom_data.hex
+.TP
+Прочитать EEPROM с явным указанием размера (например, для других МК):
+.B easymcu \-p /dev/ttyUSB0 read_eeprom \-o eeprom.hex \-s 1024
+.SH AUTHOR
+Влад Рябчевский
+.SH RESOURCES
+Репозиторий:
+.UR https://gitverse.ru/VORyabchevsky/easymcu
+.UE
+.br
+Сайт:
+.UR https://mcu.techvlad.ru
+.UE
