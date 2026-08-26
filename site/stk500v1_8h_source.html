@@ -1,0 +1,201 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EasyMCU: Исходный файл src/stk500v1.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">EasyMCU<span id="projectnumber">&#160;1.0.0</span>
+   </div>
+   <div id="projectbrief">Утилита для прошивки МК К1946ВМ014 по протоколу STK500v1</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('stk500v1_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">stk500v1.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="stk500v1_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifndef STK500V1_H</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#define STK500V1_H</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &quot;../lib/serialib.h&quot;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="};">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="class_s_t_k500v1.html">   65</a></span><span class="keyword">class </span><a class="code hl_function" href="class_s_t_k500v1.html#ad254ce9e075f0705c180746e54259ddd">STK500v1</a></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>{</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_s_t_k500v1.html#ad254ce9e075f0705c180746e54259ddd">STK500v1</a>(serialib &amp;serialPort);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="class_s_t_k500v1.html#ad54e75458db2d7030bc2c4acc51b85f0">   76</a></span>    <a class="code hl_function" href="class_s_t_k500v1.html#ad54e75458db2d7030bc2c4acc51b85f0">~STK500v1</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#af4c9d6f1433e883d2997cd23b2e5305f">resetMCU</a>();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#ac6ffc9e8f68ac047cec0f18632f4ed5d">sync</a>();</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a2ff70b16fa7ae5c867483baaabfd263e">getSignature</a>(std::vector&lt;uint8_t&gt; &amp;sig);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#ae159e1937837163400ff73fa110f3c38">loadAddress</a>(uint32_t byteAddress, <span class="keywordtype">bool</span> isEeprom = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a57e4d0bf5164c0a478d5dc459262f3cd">readPage</a>(uint16_t size, std::vector&lt;uint8_t&gt; &amp;buffer, <span class="keywordtype">bool</span> isEeprom = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a62de8a4dfa831d8e1d4b57fad041d1e2">progPage</a>(uint16_t size, <span class="keyword">const</span> std::vector&lt;uint8_t&gt; &amp;data, <span class="keywordtype">bool</span> isEeprom = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a951f50b6264eb27c07b50e8d75732975">verifyMemory</a>(<span class="keyword">const</span> std::vector&lt;uint8_t&gt; &amp;expected, uint32_t size, <span class="keywordtype">bool</span> isEeprom = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a3b6da9d2011ccffad364865d854af3cc">leaveProgMode</a>();</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a2165098719eb3c98f8ed8746c9c81b81">parseHex</a>(<span class="keyword">const</span> std::string &amp;filename, std::vector&lt;uint8_t&gt; &amp;firmware, uint16_t pageSize);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#a6068650871f796a63bf3b53a76fd2c4e">saveAsHex</a>(<span class="keyword">const</span> std::string &amp;filename,</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                          <span class="keyword">const</span> std::vector&lt;uint8_t&gt; &amp;data);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_s_t_k500v1.html#ac1118e47bdde4e04db362029100b4805">saveEepromAsHex</a>(<span class="keyword">const</span> std::string &amp;filename,</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                                <span class="keyword">const</span> std::vector&lt;uint8_t&gt; &amp;data);</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordtype">bool</span> sendCommand(<span class="keyword">const</span> std::vector&lt;uint8_t&gt; &amp;cmd, std::vector&lt;uint8_t&gt; &amp;response, <span class="keywordtype">size_t</span> expectedLen);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span> </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    serialib &amp;serial; </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="comment">// Константы протокола STK500. Подробнее в AVR061</span></div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_GET_SYNC = 0x30;       </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_LOAD_ADDRESS = 0x55;   </div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_PROG_PAGE = 0x64;      </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_READ_PAGE = 0x74;      </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_READ_SIGN = 0x75;      </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_LEAVE_PROGMODE = 0x51; </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_INSYNC = 0x14;         </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t STK_OK = 0x10;             </div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t CRC_EOP = 0x20;            </div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t MEM_FLASH = 0x46;          </div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keyword">static</span> <span class="keyword">const</span> uint8_t MEM_EEPROM = 0x45;         </div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>};</div>
+</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="preprocessor">#endif </span><span class="comment">// STK500V1_H</span></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a2165098719eb3c98f8ed8746c9c81b81"><div class="ttname"><a href="class_s_t_k500v1.html#a2165098719eb3c98f8ed8746c9c81b81">STK500v1::parseHex</a></div><div class="ttdeci">static bool parseHex(const std::string &amp;filename, std::vector&lt; uint8_t &gt; &amp;firmware, uint16_t pageSize)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:223</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a2ff70b16fa7ae5c867483baaabfd263e"><div class="ttname"><a href="class_s_t_k500v1.html#a2ff70b16fa7ae5c867483baaabfd263e">STK500v1::getSignature</a></div><div class="ttdeci">bool getSignature(std::vector&lt; uint8_t &gt; &amp;sig)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:89</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a3b6da9d2011ccffad364865d854af3cc"><div class="ttname"><a href="class_s_t_k500v1.html#a3b6da9d2011ccffad364865d854af3cc">STK500v1::leaveProgMode</a></div><div class="ttdeci">bool leaveProgMode()</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:169</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a57e4d0bf5164c0a478d5dc459262f3cd"><div class="ttname"><a href="class_s_t_k500v1.html#a57e4d0bf5164c0a478d5dc459262f3cd">STK500v1::readPage</a></div><div class="ttdeci">bool readPage(uint16_t size, std::vector&lt; uint8_t &gt; &amp;buffer, bool isEeprom=false)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:126</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a6068650871f796a63bf3b53a76fd2c4e"><div class="ttname"><a href="class_s_t_k500v1.html#a6068650871f796a63bf3b53a76fd2c4e">STK500v1::saveAsHex</a></div><div class="ttdeci">static bool saveAsHex(const std::string &amp;filename, const std::vector&lt; uint8_t &gt; &amp;data)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:432</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a62de8a4dfa831d8e1d4b57fad041d1e2"><div class="ttname"><a href="class_s_t_k500v1.html#a62de8a4dfa831d8e1d4b57fad041d1e2">STK500v1::progPage</a></div><div class="ttdeci">bool progPage(uint16_t size, const std::vector&lt; uint8_t &gt; &amp;data, bool isEeprom=false)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:147</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_a951f50b6264eb27c07b50e8d75732975"><div class="ttname"><a href="class_s_t_k500v1.html#a951f50b6264eb27c07b50e8d75732975">STK500v1::verifyMemory</a></div><div class="ttdeci">bool verifyMemory(const std::vector&lt; uint8_t &gt; &amp;expected, uint32_t size, bool isEeprom=false)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:176</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_ac1118e47bdde4e04db362029100b4805"><div class="ttname"><a href="class_s_t_k500v1.html#ac1118e47bdde4e04db362029100b4805">STK500v1::saveEepromAsHex</a></div><div class="ttdeci">static bool saveEepromAsHex(const std::string &amp;filename, const std::vector&lt; uint8_t &gt; &amp;data)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:472</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_ac6ffc9e8f68ac047cec0f18632f4ed5d"><div class="ttname"><a href="class_s_t_k500v1.html#ac6ffc9e8f68ac047cec0f18632f4ed5d">STK500v1::sync</a></div><div class="ttdeci">bool sync()</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:75</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_ad254ce9e075f0705c180746e54259ddd"><div class="ttname"><a href="class_s_t_k500v1.html#ad254ce9e075f0705c180746e54259ddd">STK500v1::STK500v1</a></div><div class="ttdeci">STK500v1(serialib &amp;serialPort)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:18</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_ad54e75458db2d7030bc2c4acc51b85f0"><div class="ttname"><a href="class_s_t_k500v1.html#ad54e75458db2d7030bc2c4acc51b85f0">STK500v1::~STK500v1</a></div><div class="ttdeci">~STK500v1()=default</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_ae159e1937837163400ff73fa110f3c38"><div class="ttname"><a href="class_s_t_k500v1.html#ae159e1937837163400ff73fa110f3c38">STK500v1::loadAddress</a></div><div class="ttdeci">bool loadAddress(uint32_t byteAddress, bool isEeprom=false)</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:105</div></div>
+<div class="ttc" id="aclass_s_t_k500v1_html_af4c9d6f1433e883d2997cd23b2e5305f"><div class="ttname"><a href="class_s_t_k500v1.html#af4c9d6f1433e883d2997cd23b2e5305f">STK500v1::resetMCU</a></div><div class="ttdeci">bool resetMCU()</div><div class="ttdef"><b>Определения</b> stk500v1.cpp:64</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="stk500v1_8h.html">stk500v1.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

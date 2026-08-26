@@ -1,0 +1,34 @@
+@startuml read_sequence.png
+participant PC as "EasyMCU"
+participant MCU as "Optiboot"
+
+PC->>MCU: DTR сброс
+PC->>MCU: STK_GET_SYNC
+MCU-->>PC: STK_INSYNC + STK_OK
+
+loop Для каждой страницы памяти
+    PC->>MCU: STK_LOAD_ADDRESS
+    MCU-->>PC: STK_INSYNC + STK_OK
+    PC->>MCU: STK_READ_PAGE
+    MCU-->>PC: STK_INSYNC + [Data] + STK_OK
+end
+
+PC->>MCU: STK_LEAVE_PROGMODE
+@enduml
+@startuml write_sequence.png
+participant PC as "EasyMCU"
+participant MCU as "Optiboot"
+
+PC->>MCU: DTR сброс
+PC->>MCU: STK_GET_SYNC
+MCU-->>PC: STK_INSYNC + STK_OK
+
+loop Для каждой страницы памяти
+    PC->>MCU: STK_LOAD_ADDRESS
+    MCU-->>PC: STK_INSYNC + STK_OK
+    PC->>MCU: STK_PROG_PAGE (Data)
+    MCU-->>PC: STK_INSYNC + STK_OK
+end
+
+PC->>MCU: STK_LEAVE_PROGMODE
+@enduml
