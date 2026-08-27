@@ -57,6 +57,10 @@ easymcu -p /dev/ttyUSB0 read_eeprom -o eeprom.hex -s 64
 
 Проект проверяется статическим анализатором от [PVS-Studio](https://pvs-studio.ru/ru/order/open-source-license/) (_для разработки на C, C++, C#, Go, и Java а так же Web (JS и TS)_).
 
+## SAST Tools
+
+[PVS-Studio](https://pvs-studio.com/pvs-studio/?utm_source=website&utm_medium=github&utm_campaign=open_source) - static code analyzer for Enterprise (C, C++, C#, Go, and Java) and Web (JS and TS) development.
+
 ---
 
 Нашли уязвимость? Пожалуйста, ознакомьтесь [Политикой безопасности](.gitverse/SECURITY.md) перед тем, как открывать Issue.
